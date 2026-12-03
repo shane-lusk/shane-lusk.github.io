@@ -1,7 +1,6 @@
 baseURL: "https://shane-lusk.github.io/"
 locale: "en-us"
 title: "Shane Lusk"
-theme: ""
 relativeURLs: false
 canonifyURLs: false
 disableKinds: ["taxonomy", "term", "RSS"]
