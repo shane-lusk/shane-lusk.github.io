@@ -1,0 +1,22 @@
+{{- /* Any page without its own layout, e.g. content/talks/agu-2026.md:
+       kicker, title, summary, tags, Markdown body. */ -}}
+{{ define "main" }}
+<main id="main-content" tabindex="-1" class="page-shell">
+  <section class="section">
+    <div class="container">
+      <article class="prose-content md-page-content">
+        {{ with .Params.kicker }}<p class="eyebrow">{{ . }}</p>{{ end }}
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.summary }}<p class="hero-copy">{{ . }}</p>{{ end }}
+        {{ partial "page-dates.html" . }}
+        {{ with .Params.tags }}
+        <div class="tag-list" aria-label="Tags">
+          {{ range . }}{{ if . }}<span class="tag">{{ . }}</span>{{ end }}{{ end }}
+        </div>
+        {{ end }}
+        {{ .Content }}
+      </article>
+    </div>
+  </section>
+</main>
+{{ end }}

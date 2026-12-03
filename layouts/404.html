@@ -1,0 +1,16 @@
+{{- /* Shown for any address that doesn't exist (on GitHub Pages and in the
+       local preview). */ -}}
+{{ define "main" }}
+<main id="main-content" tabindex="-1" class="page-shell">
+  <section class="section">
+    <div class="container">
+      <article class="prose-content md-page-content">
+        <p class="eyebrow">404</p>
+        <h1>Page not found</h1>
+        <p class="hero-copy">That page doesn’t exist or has moved.</p>
+        <p><a href="{{ "/" | relURL }}">Go to the homepage</a> or use the menu above.</p>
+      </article>
+    </div>
+  </section>
+</main>
+{{ end }}

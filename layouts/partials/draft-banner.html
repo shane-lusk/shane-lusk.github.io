@@ -1,0 +1,5 @@
+{{- /* In the local preview, mark pages with draft: true so it is obvious
+       they won't be published. */ -}}
+{{- if and hugo.IsServer .Draft -}}
+<p class="draft-banner" role="note">Draft: this page is only in your local preview and won't be published until you remove <code>draft: true</code>.</p>
+{{- end -}}

@@ -1,0 +1,25 @@
+{{- /* Card used on Community and Teaching (shortcodes: card, service-card).
+       image_mode: "photo" (default, cropped to fill) or "logo" (contained,
+       never cropped; use for logos and posters).
+       alt: required when an image is given; alt="" marks it as decorative. */ -}}
+{{ $mode := .Get "image_mode" | default "photo" }}
+{{ $where := "content" }}{{ with .Page.File }}{{ $where = .Path }}{{ end }}
+{{ if not (in (slice "photo" "logo") $mode) }}
+  {{ warnf "card %q in %s: image_mode %q is not recognised; use \"photo\" or \"logo\"." (.Get "title") $where $mode }}
+{{ end }}
+{{ $img := dict "ok" false }}
+{{ with .Get "image" }}{{ $img = partial "image/resolve.html" (dict "src" . "page" $.Page "field" "card image") }}{{ end }}
+{{ $image := $img.ok }}
+<article class="community-card community-card-{{ $mode }}{{ if not $image }} community-card-no-image{{ end }} md-shortcode-card">
+  {{ if $image }}
+  <figure class="community-card-image">
+    {{ partial "image/img.html" (dict "img" $img "alt" (partial "image-alt.html" (dict "params" .Params "key" "alt" "src" (.Get "image") "page" .Page)) "widths" (slice 480 960 1440) "sizes" "(max-width: 720px) 100vw, 440px") }}
+  </figure>
+  {{ end }}
+  <div class="community-card-body">
+    {{ with .Get "years" }}<p class="community-card-meta">{{ . }}</p>{{ end }}
+    {{ with .Get "title" }}<h3>{{ . }}</h3>{{ end }}
+    {{ with .Get "role" }}<p class="community-card-role">{{ . }}</p>{{ end }}
+    <div class="community-card-description">{{ .Inner | markdownify }}</div>
+  </div>
+</article>

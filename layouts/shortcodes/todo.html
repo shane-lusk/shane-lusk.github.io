@@ -1,0 +1,11 @@
+{{- /* Working notes inside a page:
+         {{< todo >}}Finish the syllabus section.{{< /todo >}}
+       Shown highlighted in your local preview (blogdown::serve_site),
+       left out of the published site. */ -}}
+{{- $inner := .Inner -}}
+{{- if hugo.IsServer -}}
+<aside class="todo-note" aria-label="Working note, only shown in local preview">
+  <p class="todo-note-label">To do · only visible in your local preview</p>
+  <div class="todo-note-body">{{ $inner | .Page.RenderString (dict "display" "block") }}</div>
+</aside>
+{{- end -}}

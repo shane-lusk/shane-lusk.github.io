@@ -1,0 +1,64 @@
+@layer components {
+
+  /* ---------------------------------------------------------
+     Teaching
+  --------------------------------------------------------- */
+
+  .content-page-teaching .prose-content h2 {
+    margin: clamp(2.75rem, 5vw, 4rem) 0 0.8rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .content-page-teaching .prose-content h2:first-child {
+    margin-top: 0;
+  }
+
+  /* Testimonials share the reading width with the paragraphs, so their
+     right edges line up (about 75 characters a line at desktop width). */
+  .content-page-teaching .testimonial {
+    width: 100%;
+    max-width: var(--measure);
+    margin: 0 0 var(--card-gap);
+    padding: clamp(1rem, 2vw, 1.35rem) clamp(1rem, 2.4vw, 1.5rem);
+    border: 1px solid var(--card-border);
+    border-left: var(--accent-bar) solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+  }
+
+  .content-page-teaching .testimonial:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .content-page-teaching .testimonial blockquote {
+    width: 100%;
+    margin: 0;
+  }
+
+  .content-page-teaching .testimonial blockquote p {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(0.98rem, 1.2vw, 1.05rem);
+    line-height: 1.62;
+  }
+
+  .content-page-teaching .testimonial figcaption {
+    width: 100%;
+    margin-top: 0.65rem;
+    color: var(--muted);
+    font: 0.82rem/1.45 var(--font-ui);
+  }
+
+  .content-page-teaching .testimonial figcaption::before {
+    content: '— ';
+    color: var(--accent);
+  }
+
+  /* Course and syllabus cards use the full content width. */
+  .content-page-teaching .community-card {
+    max-width: none;
+  }
+}

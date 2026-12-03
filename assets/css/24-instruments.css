@@ -1,0 +1,99 @@
+@layer components {
+
+  /* ---------------------------------------------------------
+     Instrument grid (shortcodes: instruments / instrument)
+  --------------------------------------------------------- */
+
+  .instrument-section,
+  .instrument-section-header,
+  .instrument-grid {
+    width: 100%;
+    max-width: none;
+  }
+
+  .instrument-section-header > p:last-child {
+    max-width: 78ch;
+    color: var(--muted);
+  }
+
+  .instrument-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--card-gap);
+    align-items: stretch;
+  }
+
+  .instrument-item {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    padding: 1.1rem;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+  }
+
+  .instrument-item-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .instrument-item-icon {
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    color: var(--accent);
+  }
+
+  .instrument-item-icon svg,
+  .instrument-item-icon-mask {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  /* SVG icon files are used as a stencil filled with the page accent, so
+     they always match the theme (no colour filters). */
+  .instrument-item-icon-mask {
+    display: block;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  .instrument-item-icon svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .instrument-item-icon svg circle,
+  .instrument-item-icon svg rect {
+    fill: currentColor;
+  }
+
+  .instrument-item h3 {
+    max-width: none;
+    margin-bottom: 0.35rem;
+    font-size: var(--h3-size);
+    text-align: left;
+    text-wrap: balance;
+  }
+
+  .instrument-item p {
+    margin: 0.3rem 0;
+    text-align: left;
+  }
+
+  .instrument-item-link {
+    display: inline-block;
+    margin-top: 0.45rem;
+    font-weight: 700;
+  }
+}

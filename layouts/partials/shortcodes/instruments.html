@@ -1,0 +1,9 @@
+{{ $title := .Get "title" | default "Instrumentation" }}
+{{ $summary := .Get "summary" | default "" }}
+<section class="instrument-section" aria-labelledby="instrument-section-title">
+  <header class="instrument-section-header">
+    <h2 id="instrument-section-title">{{ $title }}</h2>
+    {{ with $summary }}<p>{{ . }}</p>{{ end }}
+  </header>
+  <div class="instrument-grid">{{ .Inner | safeHTML }}</div>
+</section>

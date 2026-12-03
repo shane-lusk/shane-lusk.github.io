@@ -1,0 +1,47 @@
+{{- /* Publication list from data/publications.json, a CSL-JSON file that
+       Zotero (Better BibTeX: Export Collection → "Better CSL JSON",
+       tick "Keep updated") writes and refreshes automatically.
+
+       Newest first. Your name is bolded by matching the family name and first
+       initial of params.author in config.yaml. Only the title and the DOI are
+       links, so citations can be selected and copied. */ -}}
+{{- $items := hugo.Data.publications -}}
+{{- $nameParts := split site.Params.author " " -}}
+{{- $myFamily := index $nameParts (sub (len $nameParts) 1) -}}
+{{- $myInitial := substr (index $nameParts 0) 0 1 -}}
+<section class="publication-section" aria-labelledby="publication-list-title">
+  <header class="publication-list-header">
+    <h2 id="publication-list-title">{{ .Get "title" | default "Publications" }}</h2>
+  </header>
+  {{ if $items }}
+  {{- /* Give every item a sortable year */ -}}
+  {{- $list := slice -}}
+  {{- range $items -}}
+    {{- $year := 0 -}}
+    {{- with .issued }}{{ with index . "date-parts" }}{{ $year = int (index (index . 0) 0) }}{{ end }}{{ end -}}
+    {{- $list = $list | append (dict "year" $year "item" .) -}}
+  {{- end }}
+  <div class="publication-list">
+    {{ range sort $list "year" "desc" }}
+    {{ $year := .year }}
+    {{ with .item }}
+    {{ $doi := .DOI }}
+    {{ $doiURL := "" }}{{ with $doi }}{{ $doiURL = cond (hasPrefix . "http") . (printf "https://doi.org/%s" .) }}{{ end }}
+    {{ $titleURL := $doiURL | default .URL }}
+    <article class="publication-row" id="publication-{{ index . "citation-key" | default .id | lower | urlize }}">
+      {{ with $year }}<div class="publication-year">{{ . }}</div>{{ end }}
+      <div class="publication-main">
+        <h3 class="publication-title">{{ if $titleURL }}<a href="{{ $titleURL }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+        {{ with .author }}<p class="publication-authors">{{ partial "shortcodes/publication-authors.html" (dict "authors" . "family" $myFamily "initial" $myInitial) }}</p>{{ end }}
+        {{ $venue := index . "container-title" | default (index . "event-title") | default .publisher }}
+        {{ if or $venue .volume .issue .page }}<p class="publication-venue">{{ with $venue }}<em>{{ . }}</em>{{ end }}{{ with .volume }}, {{ . }}{{ end }}{{ with .issue }}({{ . }}){{ end }}{{ with .page }}, {{ replaceRE `\s*-+\s*` "–" . }}{{ end }}</p>{{ end }}
+        {{ with $doi }}<p class="publication-doi">DOI: <a href="{{ $doiURL }}" target="_blank" rel="noopener noreferrer">{{ . }}</a></p>{{ end }}
+      </div>
+    </article>
+    {{ end }}
+    {{ end }}
+  </div>
+  {{ else }}
+  <p>No publications yet. Export your Zotero publications collection as Better CSL JSON to <code>data/publications.json</code>.</p>
+  {{ end }}
+</section>

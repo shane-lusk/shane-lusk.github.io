@@ -1,0 +1,31 @@
+{{- /* CSL-JSON authors → "Family, I. I., Family, I." with one name in bold.
+       dict: authors (list), family + initial (the name to bold). */ -}}
+{{- $out := slice -}}
+{{- range .authors -}}
+  {{- $name := "" -}}
+  {{- $bold := false -}}
+  {{- if .family -}}
+    {{- $initials := slice -}}
+    {{- range split (replaceRE `[.\s]+` " " (.given | default "")) " " -}}
+      {{- if . -}}
+        {{- if strings.Contains . "-" -}}
+          {{- $hy := slice }}{{ range split . "-" }}{{ $hy = $hy | append (printf "%s." (substr . 0 1)) }}{{ end -}}
+          {{- $initials = $initials | append (delimit $hy "-") -}}
+        {{- else -}}
+          {{- $initials = $initials | append (printf "%s." (substr . 0 1)) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $name = .family -}}
+    {{- with $initials }}{{ $name = printf "%s, %s" $name (delimit . " ") }}{{ end -}}
+    {{- $bold = and (eq .family $.family) (hasPrefix (.given | default "") $.initial) -}}
+  {{- else -}}
+    {{- $name = .literal | default "" -}}
+  {{- end -}}
+  {{- if $bold -}}
+    {{- $out = $out | append (printf "<strong>%s</strong>" (htmlEscape $name)) -}}
+  {{- else -}}
+    {{- $out = $out | append (htmlEscape $name) -}}
+  {{- end -}}
+{{- end -}}
+{{- delimit $out ", " | safeHTML -}}

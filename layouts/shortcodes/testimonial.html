@@ -1,0 +1,6 @@
+{{- /* One student testimonial. The quote is rendered as a block so it keeps
+       its paragraph(s) and picks up the testimonial text styles. */ -}}
+<figure class="testimonial md-shortcode-card">
+  <blockquote>{{ .Inner | .Page.RenderString (dict "display" "block") }}</blockquote>
+  {{ with .Get "context" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

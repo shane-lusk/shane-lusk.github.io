@@ -1,0 +1,37 @@
+{{ define "main" }}
+
+<main id="main-content" class="notes-single-shell">
+  <section class="section notes-single-section">
+    <div class="container">
+      <article class="content-md-panel notes-single-panel">
+        <div class="prose-content md-page-content notes-single-content">
+          <p class="eyebrow">
+            {{ with .Params.note_type }}{{ . }}{{ else }}Note{{ end }}
+          </p>
+
+          <h1>{{ .Title }}</h1>
+
+          {{ with .Params.summary }}
+          <p class="hero-copy">{{ . }}</p>
+          {{ end }}
+
+          {{ partial "page-dates.html" . }}
+
+          {{ with .Params.tags }}
+          <div class="tag-list notes-single-tags" aria-label="Note tags">
+            {{ range . }}
+            {{ if . }}
+            <span class="tag">{{ . }}</span>
+            {{ end }}
+            {{ end }}
+          </div>
+          {{ end }}
+
+          {{ .Content }}
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+{{ end }}

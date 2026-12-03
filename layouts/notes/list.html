@@ -1,0 +1,166 @@
+
+{{ define "main" }}
+
+<main id="main-content" tabindex="-1" class="notes-page-shell">
+  <section class="notes-hero-section notes-hero-simple-section">
+    <div class="container">
+      <div class="notes-hero-simple">
+        {{ with .Params.kicker }}
+        <p class="eyebrow">{{ . }}</p>
+        {{ else }}
+        <p class="eyebrow">Library</p>
+        {{ end }}
+
+        <h1>{{ .Title }}</h1>
+
+        {{ with .Params.summary }}
+        <p class="hero-copy">{{ . }}</p>
+        {{ end }}
+      </div>
+
+      {{ if .Content }}
+      <article class="notes-intro-panel">
+        <div class="prose-content md-page-content notes-intro-content">
+          {{ .Content }}
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="section notes-list-section" aria-labelledby="notes-list-title">
+    <div class="container">
+      <h2 id="notes-list-title" class="visually-hidden">Notes by topic</h2>
+      {{ $notes := .RegularPagesRecursive }}
+
+      {{ $groups := .Params.note_groups }}
+      {{ if not $groups }}
+        {{ $groups = slice
+          (dict "key" "site-knowledge" "label" "Site & knowledge systems" "description" "Website design, Hugo/blogdown notes, Obsidian structure, and publishing workflows.")
+          (dict "key" "research-code" "label" "Research code" "description" "R, RMarkdown, reproducible analysis, and code companions.")
+          (dict "key" "data-visualization" "label" "Data visualization" "description" "Plotting references, visual design notes, and reading catalogs.")
+          (dict "key" "misc" "label" "Miscellaneous" "description" "Useful notes that do not yet fit one of the main groups.")
+        }}
+      {{ end }}
+
+      {{- /* Warn about notes whose note_group matches no group (they would be hidden) */ -}}
+      {{ $keys := slice }}{{ range $groups }}{{ $keys = $keys | append .key }}{{ end }}
+      {{ range $notes }}
+        {{ $note := . }}
+        {{ with .Params.note_group }}{{ if not (in $keys .) }}
+          {{ warnf "Note %s has note_group %q, which matches no group in content/notes/_index.md (%s), so it is hidden from the Notes page." $note.File.Path . (delimit $keys ", ") }}
+        {{ end }}{{ end }}
+      {{ end }}
+
+      {{ if $notes }}
+
+      <article class="notes-topic-guide" aria-label="How notes are organized">
+        <div class="notes-topic-guide-copy">
+          {{ with .Params.topic_guide_kicker }}<p class="meta">{{ . }}</p>{{ end }}
+          <h3>{{ .Params.topic_guide_title | default "Working areas." }}</h3>
+          <p>
+            {{ .Params.topic_guide_summary | default "Notes are grouped by how they are used: building the site and knowledge system, documenting research code, collecting visualization references, and keeping miscellaneous useful notes." }}
+          </p>
+        </div>
+
+        <div class="notes-topic-guide-grid">
+          {{ range $groups }}
+          
+<a href="#notes-group-{{ .key | urlize }}" class="notes-topic-guide-item">
+            <span>{{ .label }}</span>
+            <small>{{ .description }}</small>
+          </a>
+          {{ end }}
+        </div>
+      </article>
+
+      <nav class="notes-type-nav notes-group-nav" aria-label="Note group quick links">
+        {{ range $groups }}
+          {{ $group := . }}
+          {{ $groupNotes := slice }}
+
+          {{ range $notes }}
+            {{ $noteGroup := .Params.note_group | default "misc" }}
+            {{ if eq $noteGroup $group.key }}
+              {{ $groupNotes = $groupNotes | append . }}
+            {{ end }}
+          {{ end }}
+
+          {{ if gt (len $groupNotes) 0 }}
+          <a href="#notes-group-{{ $group.key | urlize }}">
+            {{ $group.label }}
+            <span class="notes-group-count">{{ len $groupNotes }}</span>
+          </a>
+          {{ end }}
+        {{ end }}
+      </nav>
+
+      {{ range $groups }}
+        {{ $group := . }}
+        {{ $groupNotes := slice }}
+
+        {{ range $notes }}
+          {{ $noteGroup := .Params.note_group | default "misc" }}
+          {{ if eq $noteGroup $group.key }}
+            {{ $groupNotes = $groupNotes | append . }}
+          {{ end }}
+        {{ end }}
+
+        {{ if gt (len $groupNotes) 0 }}
+        <section class="notes-type-section notes-group-section" id="notes-group-{{ $group.key | urlize }}" aria-labelledby="notes-group-title-{{ $group.key | urlize }}">
+          <div class="notes-type-header notes-group-header">
+            <h3 id="notes-group-title-{{ $group.key | urlize }}">{{ $group.label }}</h3>
+            <p>{{ $group.description }}</p>
+          </div>
+
+          <div class="notes-card-grid">
+            {{ range sort $groupNotes "Date" "desc" }}
+            {{ $note := . }}
+
+            <a class="notes-card" href="{{ $note.RelPermalink }}">
+              <div class="notes-card-main">
+                <p class="notes-card-kicker">
+                  {{ with $note.Params.note_type }}{{ . }}{{ else }}Note{{ end }}
+                </p>
+
+                <h4>{{ $note.Title }}</h4>
+
+                {{ with $note.Params.summary }}
+                <p>{{ . }}</p>
+                {{ else with $note.Params.description }}
+                <p>{{ . }}</p>
+                {{ end }}
+              </div>
+
+              {{ with $note.Params.tags }}
+              <div class="tag-list" aria-label="{{ $note.Title }} tags">
+                {{ range . }}
+                {{ if . }}
+                <span class="tag">{{ . }}</span>
+                {{ end }}
+                {{ end }}
+              </div>
+              {{ end }}
+
+              <span class="card-link-cue">Open note</span>
+            </a>
+            {{ end }}
+          </div>
+        </section>
+        {{ end }}
+      {{ end }}
+
+      {{ else }}
+      <article class="notes-empty-panel">
+        <p class="eyebrow">No notes yet</p>
+        <h3>Add your first note.</h3>
+        <p>
+          Create a Markdown file in <code>content/notes/</code> and it will appear here automatically.
+        </p>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+</main>
+
+{{ end }}

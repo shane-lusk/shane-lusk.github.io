@@ -1,0 +1,31 @@
+{{- /* Finds an image named in front matter, a shortcode or Markdown.
+       Looks in this order:
+         1. next to the page's Markdown (page bundle)   e.g. "figure.jpg"
+         2. the shared assets/ folder                    e.g. "images/photo.jpg"
+         3. static/ (files copied as-is)                 e.g. "assets/icons/irms.svg"
+       Returns a dict: ok (found), res (a Hugo resource for 1 and 2, else nil),
+       url (for 3 and external links). Prints a build warning when not found.
+
+       Usage:
+         {{ $img := partial "image/resolve.html" (dict "src" .Params.hero_image "page" . "field" "hero_image") }}
+*/ -}}
+{{- $out := dict "ok" false "res" nil "url" "" -}}
+{{- $page := .page -}}
+{{- $where := "site config" -}}
+{{- with $page }}{{ with .File }}{{ $where = .Path }}{{ end }}{{ end -}}
+{{- with .src -}}
+  {{- $src := . -}}
+  {{- $clean := strings.TrimPrefix "/" $src -}}
+  {{- if or (hasPrefix $src "http://") (hasPrefix $src "https://") -}}
+    {{- $out = dict "ok" true "res" nil "url" $src -}}
+  {{- else if and $page ($page.Resources.Get $clean) -}}
+    {{- $out = dict "ok" true "res" ($page.Resources.Get $clean) "url" "" -}}
+  {{- else if resources.Get $clean -}}
+    {{- $out = dict "ok" true "res" (resources.Get $clean) "url" "" -}}
+  {{- else if os.FileExists (path.Join "static" $clean) -}}
+    {{- $out = dict "ok" true "res" nil "url" ($clean | relURL) -}}
+  {{- else -}}
+    {{- warnf "Image not found: %s (%s in %s). Put it next to the page's Markdown, in assets/images/, or under static/. The image was left out of the page." $src $.field $where -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

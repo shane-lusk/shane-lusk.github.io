@@ -1,0 +1,24 @@
+{{- /* Wide photo hero with a title box, used by Research, Teaching and
+       Community. Front matter: hero_image (file next to the page's Markdown,
+       or a path in assets/ or static/), hero_image_alt, kicker, summary.
+       Usage: {{ partial "page-hero.html" (dict "page" . "id" "teaching" "kicker" "Teaching" "placeholder" "") }} */ -}}
+{{- $p := .page -}}
+{{- $img := partial "image/resolve.html" (dict "src" $p.Params.hero_image "page" $p "field" "hero_image") -}}
+<section class="page-image-hero" aria-labelledby="{{ .id }}-page-title">
+  <div class="container">
+    <div class="page-image-hero-media">
+      {{ if $img.ok }}
+      {{ partial "image/img.html" (dict "img" $img "alt" (partial "image-alt.html" (dict "params" $p.Params "key" "hero_image_alt" "src" $p.Params.hero_image "page" $p)) "widths" (slice 800 1200 1600 2240) "sizes" "(max-width: 1152px) 100vw, 1120px" "lazy" false) }}
+      {{ else if .placeholder }}
+      <div class="hero-image-placeholder">{{ .placeholder }}</div>
+      {{ else }}
+      <div class="hero-image-placeholder" aria-hidden="true"></div>
+      {{ end }}
+      <div class="page-image-hero-copy">
+        <p class="eyebrow">{{ $p.Params.kicker | default .kicker }}</p>
+        <h1 id="{{ .id }}-page-title">{{ $p.Title }}</h1>
+        {{ with $p.Params.summary }}<p>{{ . }}</p>{{ end }}
+      </div>
+    </div>
+  </div>
+</section>

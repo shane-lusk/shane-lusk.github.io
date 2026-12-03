@@ -1,0 +1,9 @@
+public/
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+blogdown/
+resources/
+.DS_Store
+.hugo_build.lock

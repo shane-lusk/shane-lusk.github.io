@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  {{ partial "head.html" . }}
+  <body>
+    {{ partial "header.html" . }}
+    {{ partial "draft-banner.html" . }}
+    {{ block "main" . }}{{ end }}
+    {{ partial "footer.html" . }}
+    {{ $js := resources.Get "js/theme-toggle.js" | fingerprint }}
+    <script src="{{ $js.RelPermalink }}"></script>
+  </body>
+</html>

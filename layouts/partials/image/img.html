@@ -1,0 +1,40 @@
+{{- /* Renders an <img> for an image found by image/resolve.html.
+       JPEG and PNG files from a page folder or assets/ are resized to the
+       requested widths and offered as a srcset, so visitors download a
+       web-sized copy instead of the camera original. SVGs, GIFs and static/
+       files are used as they are.
+
+       Usage:
+         {{ partial "image/img.html" (dict
+              "img" $img                         // result of image/resolve.html
+              "alt" "Description"                // "" for decorative images
+              "widths" (slice 800 1200 1600)     // candidate widths in px
+              "sizes" "(max-width: 900px) 100vw, 900px"
+              "lazy" true) }}                    // false for images at the top of a page
+*/ -}}
+{{- $img := .img -}}
+{{- $loading := cond (eq .lazy false) "eager" "lazy" -}}
+{{- with $img.res -}}
+  {{- $r := . -}}
+  {{- if in (slice "jpeg" "png" "webp") $r.MediaType.SubType -}}
+    {{- $set := slice -}}
+    {{- $largest := false -}}
+    {{- range $.widths -}}
+      {{- if le . $r.Width -}}
+        {{- $v := $r.Resize (printf "%dx" .) -}}
+        {{- $set = $set | append (printf "%s %dw" $v.RelPermalink $v.Width) -}}
+        {{- $largest = $v -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $largest -}}
+      {{- /* the original is already smaller than every requested width */ -}}
+      {{- $largest = $r -}}
+      {{- $set = slice (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+    {{- end -}}
+<img src="{{ $largest.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $.sizes | default "100vw" }}" width="{{ $largest.Width }}" height="{{ $largest.Height }}" alt="{{ $.alt }}" loading="{{ $loading }}" decoding="async">
+  {{- else -}}
+<img src="{{ $r.RelPermalink }}" alt="{{ $.alt }}" loading="{{ $loading }}" decoding="async">
+  {{- end -}}
+{{- else -}}
+<img src="{{ $img.url }}" alt="{{ $.alt }}" loading="{{ $loading }}" decoding="async">
+{{- end -}}

@@ -1,0 +1,28 @@
+@layer components {
+
+  /* ---------------------------------------------------------
+     Callout (shortcode: callout)
+  --------------------------------------------------------- */
+
+  .callout {
+    margin: 1rem 0;
+    padding: 0.9rem 1rem;
+    border-left: var(--accent-bar) solid var(--accent);
+    background: var(--surface-2);
+  }
+
+  .callout-title {
+    margin: 0 0 0.35rem;
+    color: var(--accent);
+    font: 700 0.75rem var(--font-mono);
+    text-transform: uppercase;
+  }
+
+  .callout-body > *:first-child {
+    margin-top: 0;
+  }
+
+  .callout-body > *:last-child {
+    margin-bottom: 0;
+  }
+}

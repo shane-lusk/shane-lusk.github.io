@@ -1,0 +1,45 @@
+{{- /* Sharing previews (Slack, LinkedIn, Mastodon…) and search-engine data,
+       built from what pages already have: title, summary, hero_image.
+       Optional per page: share_image (a file next to the page or in assets/).
+
+       Link previews need absolute URLs, so og:url, og:image and the canonical
+       link only appear once baseURL in config.yaml is a full address,
+       e.g. https://shanelusk.github.io/ */ -}}
+{{- $abs := hasPrefix site.BaseURL "http" -}}
+{{- $title := .Title -}}
+{{- if .IsHome }}{{ $title = site.Title }}{{ with site.Params.title_tagline }}{{ $title = printf "%s — %s" site.Title . }}{{ end }}{{ end -}}
+{{- $desc := .Description | default .Params.summary | default site.Params.description -}}
+<meta name="description" content="{{ $desc | plainify }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc | plainify }}">
+<meta property="og:type" content="{{ cond .IsHome "website" "article" }}">
+{{- if $abs }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- /* Share image: share_image, else the hero image, else the homepage portrait */ -}}
+{{- $src := .Params.share_image | default .Params.hero_image -}}
+{{- $page := . -}}
+{{- if not $src }}{{ $page = site.Home }}{{ $src = site.Home.Params.headshot | default "headshot.jpg" }}{{ end -}}
+{{- $found := false -}}
+{{- with $page.Resources.Get $src }}{{ $found = . }}{{ else }}{{ with resources.Get $src }}{{ $found = . }}{{ end }}{{ end -}}
+{{- with $found }}
+{{- $card := .Fill "1200x630 Center" }}
+<meta property="og:image" content="{{ $card.Permalink }}">
+<meta property="og:image:width" content="{{ $card.Width }}">
+<meta property="og:image:height" content="{{ $card.Height }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- else }}
+<meta name="twitter:card" content="summary">
+{{- end }}
+{{- end }}
+{{- /* Structured data about you, on the homepage only */ -}}
+{{- if .IsHome }}
+{{- $person := dict "@context" "https://schema.org" "@type" "Person" "name" site.Params.author "description" site.Params.description -}}
+{{- with site.Params.email }}{{ $person = merge $person (dict "email" (printf "mailto:%s" .)) }}{{ end -}}
+{{- with site.Params.affiliation }}{{ $person = merge $person (dict "affiliation" (dict "@type" "Organization" "name" .)) }}{{ end -}}
+{{- $same := slice }}{{ range site.Params.profiles }}{{ $same = $same | append .url }}{{ end -}}
+{{- with $same }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+{{- if $abs }}{{ $person = merge $person (dict "url" site.Home.Permalink) }}{{ end }}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{- end }}

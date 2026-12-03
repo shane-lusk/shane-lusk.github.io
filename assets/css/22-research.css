@@ -1,0 +1,294 @@
+@layer components {
+
+  /* ---------------------------------------------------------
+     Page sections and Research page alignment
+  --------------------------------------------------------- */
+
+  .research-projects-section,
+  .research-content-section,
+  .content-body-section,
+  .notes-list-section,
+  .cv-page-content-section,
+  .publication-section,
+  .instrument-section {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+  }
+
+  .research-projects-section > .container,
+  .research-content-section > .container,
+  .content-body-section > .container {
+    width: min(var(--page-width), calc(100% - var(--page-gutter)));
+    max-width: var(--page-width);
+    margin-inline: auto;
+  }
+
+  .research-page-content,
+  .content-body-open {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  /* Publications and Instrumentation inside the Research body */
+  .research-page-content > .publication-section,
+  .research-page-content > .instrument-section {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: var(--section-space) 0;
+    border: 0;
+  }
+
+  .research-projects-section .section-header,
+  .publication-list-header,
+  .instrument-section-header {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 clamp(0.85rem, 2vw, 1.25rem);
+    border: 0;
+    text-align: left;
+  }
+
+  .publication-list-header h2,
+  .instrument-section-header h2 {
+    font-size: var(--h2-size);
+  }
+
+  .research-projects-section .section-header h2,
+  .publication-list-header h2,
+  .instrument-section-header h2 {
+    margin: 0;
+  }
+
+  .research-projects-section {
+    padding-top: clamp(2rem, 4vw, 3rem);
+    padding-bottom: var(--section-space);
+  }
+
+  /* Less space between the hero image and the Projects heading */
+  .page-image-hero + .research-projects-section {
+    padding-top: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .research-content-section {
+    padding: 0;
+  }
+
+  /* Empty eyebrows take no space */
+  .research-page-shell .eyebrow:empty {
+    display: none;
+  }
+
+  /* ---------------------------------------------------------
+     Research project cards (expandable <details>)
+  --------------------------------------------------------- */
+
+  .research-project-list {
+    display: grid;
+    gap: var(--card-gap);
+    width: 100%;
+    border: 0;
+  }
+
+  .research-project-item {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    transition: background var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+  }
+
+  /* Slide open and closed. The details content is a one-row grid whose row
+     grows from 0fr to 1fr; content-visibility is the browser's own
+     open/closed switch, kept on until the closing slide has finished.
+     Browsers without ::details-content open and close instantly, as before. */
+  .research-project-item::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--motion-slow) var(--motion-ease),
+      opacity var(--motion-slow) var(--motion-ease),
+      content-visibility var(--motion-slow) allow-discrete;
+  }
+
+  .research-project-item[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .research-project-reveal {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Highlighted on hover, on keyboard focus and while open, because
+     clicking the card opens it. */
+  .research-project-item:hover,
+  .research-project-item:focus-within,
+  .research-project-item[open] {
+    border-color: var(--card-border-hover);
+    background: var(--card-bg-hover);
+  }
+
+  .research-project-summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .research-project-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .research-project-summary::marker {
+    content: '';
+  }
+
+  /* The card clips its contents, so draw the keyboard focus ring inside it. */
+  .research-project-summary:focus-visible {
+    outline-offset: -4px;
+    border-radius: var(--radius);
+  }
+
+  .research-project-toggle {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(110px, 180px);
+    grid-template-areas:
+      'heading thumb'
+      'cue thumb';
+    gap: 0.75rem 1.5rem;
+    align-items: center;
+    padding: var(--card-padding);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .research-project-heading {
+    grid-area: heading;
+    display: grid;
+    gap: 0.3rem;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .research-project-title {
+    max-width: 42ch;
+    margin: 0;
+    color: var(--ink);
+    letter-spacing: normal;
+    font: 700 var(--h3-size) / var(--heading-leading) var(--font-display);
+    text-align: left;
+    text-wrap: balance;
+  }
+
+  .research-project-subtitle {
+    max-width: 68ch;
+    color: var(--muted);
+  }
+
+  .research-project-thumb {
+    grid-area: thumb;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+  }
+
+  .research-project-thumb:empty {
+    display: none;
+  }
+
+  .research-project-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .research-project-open {
+    grid-area: cue;
+    color: var(--link);
+    font: 700 0.85rem var(--font-ui);
+  }
+
+  /* One arrow: points down, turns to point up while open, and nudges
+     toward where it is going on hover. */
+  .research-project-open::after {
+    content: '↓';
+    display: inline-block;
+    margin-left: 0.3em;
+    transition: transform var(--motion-slow) var(--motion-ease);
+  }
+
+  .research-project-item:hover .research-project-open::after,
+  .research-project-summary:focus-visible .research-project-open::after {
+    transform: translateY(calc(var(--cue-nudge) / 2));
+  }
+
+  .research-project-item[open] .research-project-open::after {
+    transform: rotate(180deg);
+  }
+
+  .research-project-item[open]:hover .research-project-open::after,
+  .research-project-item[open] .research-project-summary:focus-visible .research-project-open::after {
+    transform: rotate(180deg) translateY(calc(var(--cue-nudge) / 2));
+  }
+
+  .research-project-open-open,
+  .research-project-item[open] .research-project-open-closed {
+    display: none;
+  }
+
+  .research-project-item[open] .research-project-open-open {
+    display: inline;
+  }
+
+  .research-project-item:hover .research-project-title,
+  .research-project-item:focus-within .research-project-title,
+  .research-project-item[open] .research-project-title,
+  .research-project-item:hover .research-project-open,
+  .research-project-item:focus-within .research-project-open,
+  .research-project-item[open] .research-project-open {
+    color: var(--link);
+  }
+
+  .research-project-body {
+    width: auto;
+    max-width: none;
+    margin: 0 var(--card-padding);
+    padding: 1rem 0 var(--card-padding);
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .research-project-links {
+    display: flex;
+    gap: 1rem;
+    margin: 0.9rem 0;
+  }
+
+  .research-figure-preview {
+    max-width: 760px;
+    margin: 1rem 0 0;
+  }
+
+  .research-figure-preview img {
+    display: block;
+    width: 100%;
+  }
+
+  .research-figure-preview figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,5 @@
+{{- /* "Updated 6 July 2026" under a note or page title. The date comes from
+       lastmod, or Obsidian's Modified field (see frontmatter in config.yaml). */ -}}
+{{- if not .Lastmod.IsZero -}}
+<p class="page-dates">Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time></p>
+{{- end -}}

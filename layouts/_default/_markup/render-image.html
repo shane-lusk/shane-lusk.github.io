@@ -1,0 +1,12 @@
+{{- /* Markdown images: ![alt text](path "optional title").
+       The path can be a file next to the page's Markdown, a path in assets/,
+       or a static/ path. Photos are resized for the web. Warns when the alt
+       text is empty or the file can't be found. */ -}}
+{{- $where := "content" }}{{ with .Page.File }}{{ $where = .Path }}{{ end -}}
+{{- if not .Text -}}
+  {{- warnf "Missing alt text: Markdown image %s in %s has no description. Write it inside the brackets: ![description](%s)" .Destination $where .Destination -}}
+{{- end -}}
+{{- $img := partial "image/resolve.html" (dict "src" .Destination "page" .Page "field" "Markdown image") -}}
+{{- if $img.ok -}}
+{{- partial "image/img.html" (dict "img" $img "alt" .PlainText "widths" (slice 800 1600) "sizes" "(max-width: 960px) 100vw, 920px") -}}
+{{- end -}}

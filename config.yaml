@@ -1,0 +1,64 @@
+baseURL: "https://shane-lusk.github.io/"
+locale: "en-us"
+title: "Shane Lusk"
+theme: ""
+relativeURLs: false
+canonifyURLs: false
+disableKinds: ["taxonomy", "term", "RSS"]
+frontmatter:
+  date: [date, added, ":default"]
+  lastmod: [lastmod, modified, ":default"]
+# Photos are resized by Hugo (see layouts/partials/image/img.html).
+imaging:
+  quality: 82
+  resampleFilter: lanczos
+cascade:
+  - build:
+      publishResources: false
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  # Code blocks get CSS classes; colours for both themes are in assets/css/31-code.css
+  highlight:
+    noClasses: false
+    guessSyntax: false
+params:
+  description: "Paleoclimatology, geochemistry, and Pacific climate records."
+  author: "Shane Lusk"
+  affiliation: "University of Illinois Urbana-Champaign"
+  # Shown after your name in the homepage's browser-tab title
+  title_tagline: "Paleoclimatology"
+  # Small line at the bottom of every page
+  tagline: "Paleoclimatology · Geochemistry · Pacific climate records"
+  # Used by the header email icon and the homepage contact section
+  email: "slusk2@illinois.edu"
+  cv: "assets/Shane_Lusk_CV.pdf"
+  # Header profile icons, in this order. icon: scholar, researchgate, orcid
+  profiles:
+    - name: "Google Scholar"
+      url: "https://scholar.google.com/citations?user=N-uZ93cAAAAJ"
+      icon: "scholar"
+    - name: "ResearchGate"
+      url: "https://www.researchgate.net/profile/Shane-Lusk?ev=hdr_xprf"
+      icon: "researchgate"
+    # - name: "ORCID"
+    #   url: "https://orcid.org/0000-0000-0000-0000"
+    #   icon: "orcid"
+menu:
+  main:
+    - name: "Home"
+      url: "/"
+      weight: 1
+    - name: "Research"
+      url: "/research/"
+      weight: 2
+    - name: "Teaching"
+      url: "/teaching/"
+      weight: 3
+    - name: "Community"
+      url: "/community/"
+      weight: 4
+    - name: "CV"
+      url: "/cv/"
+      weight: 5

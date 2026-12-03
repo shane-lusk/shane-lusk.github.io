@@ -1,0 +1,13 @@
+{{- /* Markdown links: [text](destination "optional title").
+       A link to a file next to the page's Markdown, e.g. [Syllabus](syllabus.pdf),
+       points at the published copy of that file. Everything else is unchanged. */ -}}
+{{- $dest := .Destination -}}
+{{- $u := urls.Parse .Destination -}}
+{{- if and (not $u.IsAbs) (not (hasPrefix .Destination "#")) (not (hasPrefix .Destination "/")) $u.Path -}}
+  {{- with .Page.Resources.Get $u.Path -}}
+    {{- $dest = .RelPermalink -}}
+    {{- with $u.Fragment }}{{ $dest = printf "%s#%s" $dest . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

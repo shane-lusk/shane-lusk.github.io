@@ -1,0 +1,43 @@
+{{- /* Any new section, e.g. content/talks/_index.md + content/talks/*.md.
+       Shows the section's Markdown, then a card for each page (newest first),
+       styled like Notes/Tools. */ -}}
+{{ define "main" }}
+<main id="main-content" tabindex="-1" class="notes-page-shell section-list-shell">
+  <section class="notes-hero-section notes-hero-simple-section">
+    <div class="container">
+      <div class="notes-hero-simple">
+        {{ with .Params.kicker }}<p class="eyebrow">{{ . }}</p>{{ end }}
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.summary }}<p class="hero-copy">{{ . }}</p>{{ end }}
+      </div>
+      {{ with .Content }}
+      <div class="prose-content md-page-content">{{ . }}</div>
+      {{ end }}
+    </div>
+  </section>
+
+  {{ with .Pages.ByDate.Reverse }}
+  <section class="section notes-list-section" aria-label="{{ $.Title }}">
+    <div class="container">
+      <div class="notes-card-grid">
+        {{ range . }}
+        <a class="notes-card" href="{{ .RelPermalink }}">
+          <div class="notes-card-main">
+            <p class="notes-card-kicker">{{ .Params.kicker | default (.Date.Format "January 2006") }}</p>
+            <h2>{{ .Title }}</h2>
+            {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+          </div>
+          {{ with .Params.tags }}
+          <div class="tag-list" aria-label="{{ $.Title }} tags">
+            {{ range . }}{{ if . }}<span class="tag">{{ . }}</span>{{ end }}{{ end }}
+          </div>
+          {{ end }}
+          <span class="card-link-cue">Open</span>
+        </a>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+</main>
+{{ end }}

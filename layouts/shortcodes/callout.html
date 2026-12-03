@@ -1,0 +1,6 @@
+{{ $type := .Get "type" | default "note" }}
+{{ $title := .Get "title" | default $type }}
+<aside class="callout callout-{{ $type }}" role="note" aria-label="{{ $title }}">
+  <p class="callout-title">{{ $title }}</p>
+  <div class="callout-body">{{ .Inner | markdownify }}</div>
+</aside>

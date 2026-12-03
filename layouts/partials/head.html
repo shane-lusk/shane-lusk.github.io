@@ -1,0 +1,27 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ with site.Params.title_tagline }} — {{ . }}{{ end }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+  {{ partial "meta.html" . }}
+  {{- /* Apply the saved (or system) theme before the page is drawn, so
+         light-mode visitors never see a flash of the dark theme.
+         theme-toggle.js reads the same storage key. */}}
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('shane-site-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible+Mono:wght@200..800&display=swap" rel="stylesheet">
+  {{- /* All files in assets/css/ joined in file-name order (00-, 01-, 10- …).
+         The fingerprint gives the result a new name whenever the CSS changes,
+         so browsers never show an outdated copy. */}}
+  {{ $css := sort (resources.Match "css/*.css") "Name" | resources.Concat "css/site.css" | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>

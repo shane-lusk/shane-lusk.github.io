@@ -1,0 +1,9 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      © {{ now.Format "2006" }} {{ .Site.Params.author }} · 
+      Built with <a href="https://pkgs.rstudio.com/blogdown/" target="_blank" rel="noopener noreferrer">blogdown</a> and Hugo.
+    </p>
+    {{ with site.Params.tagline }}<p class="meta">{{ . }}</p>{{ end }}
+  </div>
+</footer>

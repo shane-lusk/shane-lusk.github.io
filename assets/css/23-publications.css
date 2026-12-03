@@ -1,0 +1,90 @@
+@layer components {
+
+  /* ---------------------------------------------------------
+     Publications
+     The row is not a link; only the title and DOI are.
+  --------------------------------------------------------- */
+
+  .publication-section,
+  .publication-list {
+    width: 100%;
+    max-width: none;
+  }
+
+  .publication-list {
+    display: grid;
+    gap: var(--card-gap);
+    border: 0;
+  }
+
+  .publication-row {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'main';
+    gap: 1.25rem;
+    align-items: center;
+    padding: var(--card-padding);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+  }
+
+  .publication-main {
+    grid-area: main;
+    display: grid;
+    min-width: 0;
+    gap: 0.2rem;
+    text-align: left;
+  }
+
+  .publication-year {
+    margin: 0 0 0.3rem;
+    justify-self: start;
+  }
+
+  .publication-title {
+    width: 100%;
+    max-width: 54ch;
+    margin: 0 0 0.35rem;
+    font-size: var(--h3-size);
+    text-align: left;
+    text-wrap: balance;
+  }
+
+  .publication-title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .publication-title a:hover,
+  .publication-title a:focus-visible {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  .publication-authors,
+  .publication-venue,
+  .publication-doi {
+    width: 100%;
+    max-width: none;
+    margin: 0.18rem 0 0;
+    font-size: 0.94rem;
+    text-align: left;
+  }
+
+  .publication-venue,
+  .publication-doi {
+    color: var(--muted);
+  }
+
+  .publication-doi a {
+    color: var(--link);
+  }
+
+  .publication-doi a:hover,
+  .publication-doi a:focus-visible {
+    color: var(--ink);
+  }
+}

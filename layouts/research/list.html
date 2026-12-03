@@ -1,0 +1,66 @@
+{{- /* Research page: content/research/_index.md.
+       Each project is its own folder, content/research/<project>/index.md,
+       with its figure beside it. Projects are listed by `weight` (1 first)
+       as expandable cards; the Markdown body of each project file is the
+       description. The Markdown body of _index.md (publications,
+       instruments) follows the projects. */ -}}
+{{ define "main" }}
+<main id="main-content" tabindex="-1" class="research-page-shell">
+  {{ partial "page-hero.html" (dict "page" . "id" "research" "kicker" "Research" "placeholder" "Add a research hero image in page front matter.") }}
+
+  {{ with .Pages.ByWeight }}
+  <section class="section research-projects-section" aria-labelledby="research-projects-title">
+    <div class="container">
+      <header class="section-header">
+        {{ with $.Params.projects_kicker }}<p class="eyebrow">{{ . }}</p>{{ end }}
+        <h2 id="research-projects-title">{{ $.Params.projects_title | default "Projects" }}</h2>
+      </header>
+      <div class="research-project-list">
+        {{ range . }}
+        {{ $project := . }}
+        {{ $figure := dict "ok" false }}
+        {{ with .Params.figure_image }}{{ $figure = partial "image/resolve.html" (dict "src" . "page" $project "field" "figure_image") }}{{ end }}
+        {{- /* Native disclosure: works without JavaScript and announces
+               its open/closed state to screen readers by itself. */}}
+        <details class="research-project-item" id="project-{{ .File.ContentBaseName }}">
+          <summary class="research-project-summary">
+            <span class="research-project-toggle">
+              <span class="research-project-heading">
+                {{ with .Params.status }}<span class="research-project-meta">{{ . }}</span>{{ end }}
+                <h3 class="research-project-title">{{ .Title }}</h3>
+                {{ with .Params.subtitle }}<span class="research-project-subtitle">{{ . }}</span>{{ end }}
+              </span>
+              {{ if $figure.ok }}
+              <span class="research-project-thumb" aria-hidden="true">{{ partial "image/img.html" (dict "img" $figure "alt" "" "widths" (slice 240 480 720) "sizes" "(max-width: 520px) 100vw, 180px") }}</span>
+              {{ end }}
+              <span class="research-project-open"><span class="research-project-open-closed">View details</span><span class="research-project-open-open">Hide details</span></span>
+            </span>
+          </summary>
+          {{- /* The extra wrapper lets the dropdown slide open (22-research.css). */}}
+          <div class="research-project-reveal"><div class="research-project-body">
+            {{ .Content }}
+            <div class="research-project-links">
+              {{ with .Params.article_url }}{{ if ne . "#" }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $project.Params.article_label | default "Published article" }}</a>{{ end }}{{ end }}
+              {{ with .Params.code_url }}{{ if ne . "#" }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $project.Params.code_label | default "Published code" }}</a>{{ end }}{{ end }}
+            </div>
+            {{ if $figure.ok }}
+            <figure class="research-figure-preview">
+              {{ partial "image/img.html" (dict "img" $figure "alt" (partial "image-alt.html" (dict "params" $project.Params "key" "figure_alt" "src" $project.Params.figure_image "page" $project)) "widths" (slice 760 1520) "sizes" "(max-width: 800px) 100vw, 760px") }}
+              {{ with $project.Params.figure_caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+            </figure>
+            {{ end }}
+          </div></div>
+        </details>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{ with .Content }}
+  <section class="section research-content-section">
+    <div class="container prose-content md-page-content research-page-content">{{ . }}</div>
+  </section>
+  {{ end }}
+</main>
+{{ end }}

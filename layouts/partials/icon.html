@@ -1,0 +1,27 @@
+{{- /* Inline SVG icons for the header links. They use currentColor, so they
+       follow the theme. Usage: {{ partial "icon.html" "scholar" }}
+       Available: scholar, researchgate, orcid, email. */ -}}
+{{- $name := . -}}
+{{- if eq $name "scholar" -}}
+<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M32 4 4 27.5 32 51 60 27.5 32 4Z" opacity="0.78"/>
+          <circle cx="32" cy="39" r="18" fill="currentColor"/>
+        </svg>
+{{- else if eq $name "researchgate" -}}
+<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M10 51V13h17.5c4.9 0 8.7 1.1 11.3 3.4 2.6 2.2 3.9 5.4 3.9 9.4 0 2.9-.8 5.4-2.3 7.4-1.5 2-3.7 3.5-6.5 4.4L45 51H34.2l-9.4-12.9h-5V51H10Zm9.8-20.5h6.7c2.1 0 3.7-.4 4.7-1.3 1.1-.9 1.6-2.2 1.6-3.9 0-1.6-.5-2.9-1.6-3.8-1-.9-2.6-1.3-4.8-1.3h-6.6v10.3Z"/>
+          <path fill="currentColor" d="M48.5 18.3c-2.5 0-4.5.9-5.8 2.6-1.4 1.7-2.1 4.1-2.1 7.2 0 3.2.7 5.7 2.2 7.4 1.5 1.7 3.6 2.6 6.3 2.6 1.9 0 3.5-.4 4.8-1.1v-4.9h-5.7v-5.8H62v14.5c-1.5 1.3-3.4 2.3-5.7 3.1-2.3.8-4.8 1.2-7.5 1.2-5.2 0-9.2-1.5-12.1-4.4-2.9-3-4.3-7.1-4.3-12.3 0-5 1.5-8.9 4.4-11.8 2.9-2.9 6.9-4.3 11.9-4.3 2.7 0 5.1.5 7.2 1.4 2.1.9 3.9 2.2 5.2 3.9l-5.3 4.3c-1.7-2.4-4.1-3.6-7.3-3.6Z" transform="scale(.55) translate(53 8)"/>
+        </svg>
+{{- else if eq $name "orcid" -}}
+<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="5"/>
+          <path fill="currentColor" d="M20.5 27.2h5.2v18.4h-5.2V27.2Zm2.6-8.8a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2Zm9.4 8.8h9.1c5.8 0 10.2 3.8 10.2 9.2 0 5.5-4.4 9.2-10.2 9.2h-9.1V27.2Zm5.2 4.5v9.4h3.5c3.2 0 5.3-1.8 5.3-4.7 0-2.8-2.1-4.7-5.3-4.7h-3.5Z"/>
+        </svg>
+{{- else if eq $name "email" -}}
+<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect x="10" y="16" width="44" height="32" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="5"/>
+          <path d="M12 20.5 32 35l20-14.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+{{- else -}}
+{{- warnf "icon.html: no icon named %q (available: scholar, researchgate, orcid, email)." $name -}}
+{{- end -}}

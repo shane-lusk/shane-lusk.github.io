@@ -1,0 +1,64 @@
+@layer components {
+
+  /* ---------------------------------------------------------
+     CV
+  --------------------------------------------------------- */
+
+  .cv-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+    gap: clamp(1.5rem, 5vw, 3.5rem);
+    align-items: center;
+    padding: clamp(3rem, 7vw, 5rem) 0;
+  }
+
+  .cv-selector-card {
+    padding: 1.25rem;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+  }
+
+  .cv-selector-card h2 {
+    font-size: var(--h3-size);
+  }
+
+  .cv-updated {
+    margin: 0.45rem 0 1rem;
+    color: var(--muted);
+    font: 0.8rem var(--font-ui);
+  }
+
+  .cv-full-viewer-section[hidden] {
+    display: none;
+  }
+
+  .cv-full-viewer-section {
+    padding-bottom: 3rem;
+  }
+
+  .cv-full-viewer-inner {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .pdf-viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pdf-frame {
+    display: block;
+    width: 100%;
+    min-height: 760px;
+    height: 86vh;
+    border: 0;
+    background: #fff;
+  }
+}

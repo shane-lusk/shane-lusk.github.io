@@ -1,0 +1,150 @@
+@layer components {
+
+  /* ---------------------------------------------------------
+     Responsive
+  --------------------------------------------------------- */
+
+  @media (max-width: 900px) {
+    /* Header wraps; navigation moves to its own row */
+    .site-header {
+      flex-wrap: wrap;
+    }
+
+    .site-nav {
+      order: 3;
+      width: 100%;
+    }
+
+    /* Two-column layouts become one column */
+    .hero,
+    .cv-top-grid,
+    .page-hero,
+    .page-content-grid,
+    .home-about-layout,
+    .home-contact-layout,
+    .notes-topic-guide {
+      grid-template-columns: 1fr;
+    }
+
+    .home-contact-layout {
+      gap: 0.5rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .section {
+      padding: 1.8rem 0 2.4rem;
+    }
+
+    /* Image heroes */
+    .page-image-hero-media {
+      min-height: 500px;
+    }
+
+    .page-image-hero-copy {
+      left: 0;
+      right: 0.8rem;
+      bottom: 0.8rem;
+      width: auto;
+    }
+
+    /* Card grids become one column */
+    .home-card-grid,
+    .instrument-grid,
+    .notes-topic-guide-grid,
+    .notes-card-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* The header scrolls away instead of covering a third of a phone screen */
+    .site-header {
+      position: static;
+    }
+
+    /* Research projects */
+    .research-project-toggle {
+      grid-template-columns: 1fr 110px;
+      gap: 0.75rem;
+      padding: 1rem;
+    }
+
+    .research-project-body {
+      margin-inline: 1rem;
+    }
+
+    /* Publications */
+    .publication-row {
+      gap: 0.55rem;
+    }
+
+    /* Community cards stack image above text. minmax(0, 1fr) lets the
+       column shrink to the screen; plain 1fr let the 16:9 image push the
+       card wider than a phone screen and clip the text. */
+    .community-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .community-card-image,
+    .community-card-image img {
+      min-height: 220px;
+      aspect-ratio: 16 / 9;
+    }
+
+    /* Instruments */
+    .instrument-item {
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+    }
+
+    /* Teaching */
+    .content-page-teaching .testimonial {
+      padding: 0.95rem 1rem;
+    }
+
+    /* CV */
+    .pdf-frame {
+      min-height: 520px;
+      height: 75vh;
+    }
+
+    /* Research page spacing */
+    .research-projects-section,
+    .research-page-content > .publication-section,
+    .research-page-content > .instrument-section {
+      padding-top: 1.6rem;
+      padding-bottom: 2rem;
+    }
+
+    .research-projects-section .section-header,
+    .publication-list-header,
+    .instrument-section-header {
+      margin-bottom: 0.85rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .social-links {
+      flex-wrap: wrap;
+    }
+
+    /* Full-width buttons */
+    .hero-actions,
+    .cv-actions,
+    .btn {
+      width: 100%;
+    }
+
+    /* Research project thumbnail moves below the title */
+    .research-project-toggle {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'heading'
+        'thumb'
+        'cue';
+    }
+
+    .research-project-thumb {
+      width: 100%;
+      max-width: none;
+    }
+  }
+}

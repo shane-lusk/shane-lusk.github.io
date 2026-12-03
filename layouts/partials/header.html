@@ -1,0 +1,45 @@
+{{- /* The 404 page is shown at any address, so an in-page link would leave it;
+       its landmarks (header, nav, main) still let screen readers skip ahead. */}}
+{{ if ne .Kind "404" }}<a class="skip-link" href="#main-content">Skip to main content</a>{{ end }}
+
+<header class="site-header">
+  <a class="site-mark" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }} homepage">SL</a>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    {{ $current := .RelPermalink }}
+    {{ range .Site.Menus.main }}
+      {{ $active := or (eq $current (.URL | relURL)) (and (ne .URL "/") (hasPrefix $current (.URL | relURL))) }}
+      <a href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+  </nav>
+
+  <div class="header-actions">
+    {{- /* Profile links and email come from params in config.yaml */}}
+    <nav class="social-links" aria-label="External profile links">
+      {{ range site.Params.profiles }}
+      <a class="social-link social-link-{{ .icon }}"
+         href="{{ .url }}"
+         aria-label="{{ .name }} profile"
+         title="{{ .name }}"
+         data-tooltip="{{ .name }}"
+         target="_blank"
+         rel="me noopener noreferrer">
+        {{ partial "icon.html" .icon }}
+      </a>
+      {{ end }}
+      {{ with site.Params.email }}
+      <a class="social-link social-link-email"
+         href="mailto:{{ . }}"
+         aria-label="Email me"
+         title="Email me"
+         data-tooltip="Email me">
+        {{ partial "icon.html" "email" }}
+      </a>
+      {{ end }}
+    </nav>
+
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+      <span data-theme-label>Light</span>
+    </button>
+  </div>
+</header>

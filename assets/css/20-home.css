@@ -1,0 +1,172 @@
+@layer components {
+
+  /* ---------------------------------------------------------
+     Home
+  --------------------------------------------------------- */
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.75fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .hero h1 {
+    max-width: 720px;
+    margin: 0.35rem 0 0.9rem;
+    font-size: clamp(2.85rem, 5.3vw, 4.8rem);
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+
+  .hero-copy {
+    max-width: 64ch;
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
+  }
+
+  .hero-actions,
+  .cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.2rem;
+  }
+
+  .headshot-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .headshot-frame {
+    margin: 0;
+    aspect-ratio: 4 / 4.4;
+    overflow: hidden;
+  }
+
+  .headshot-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .headshot-caption {
+    padding: 1rem 1.15rem 1.2rem;
+  }
+
+  .headshot-caption h2 {
+    font-size: var(--h3-size);
+  }
+
+  .home-about-section {
+    padding: clamp(1rem, 3vw, 2rem) 0 clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .home-about-layout {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.55fr) minmax(0, 1.45fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding-block: 1.3rem;
+    border-block: 1px solid var(--border-soft);
+  }
+
+  .home-about-heading h2 {
+    font-size: var(--h2-size);
+  }
+
+  .home-about-copy p {
+    margin: 0.3rem 0 0;
+    max-width: 72ch;
+    font-size: 1.08rem;
+  }
+
+  .home-gateway-section {
+    padding: clamp(2rem, 5vw, 4rem) 0;
+  }
+
+  .home-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .home-gateway-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 1.2rem;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .home-gateway-card h3 {
+    margin-bottom: 0.4rem;
+  }
+
+  .home-gateway-card p {
+    margin: 0.35rem 0;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+  }
+
+  .tag {
+    padding: 0.12rem 0.45rem;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font: 0.7rem var(--font-ui);
+  }
+
+  .card-link-cue {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    color: var(--link);
+    font-weight: 700;
+  }
+
+  /* The → slides forward when its card is hovered or focused */
+  .card-link-cue::after {
+    content: '→';
+    display: inline-block;
+    margin-left: 0.3em;
+    transition: transform var(--motion-fast) var(--motion-ease);
+  }
+
+  :is(.home-gateway-card, .notes-card):is(:hover, :focus-visible) .card-link-cue::after {
+    transform: translateX(var(--cue-nudge));
+  }
+
+  .home-contact-section {
+    padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 5rem);
+  }
+
+  /* Same columns as the About section, so both text columns start at the same line */
+  .home-contact-layout {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.55fr) minmax(0, 1.45fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .home-contact-layout h2 {
+    font-size: var(--h2-size);
+  }
+
+  .contact-email {
+    font-family: var(--font-mono);
+  }
+}

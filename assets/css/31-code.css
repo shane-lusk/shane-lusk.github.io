@@ -1,0 +1,117 @@
+@layer components {
+
+  /* ---------------------------------------------------------
+     Code, R output, tables and figures inside Markdown and
+     blogdown-rendered R Markdown (notes, code companions).
+     Syntax colours: --code-* tokens in 00-tokens.css.
+     .chroma = Hugo code blocks; .sourceCode = R Markdown (pandoc).
+  --------------------------------------------------------- */
+
+  .prose-content pre {
+    max-width: 100%;
+    margin: 1rem 0 1.25rem;
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    tab-size: 2;
+  }
+
+  .prose-content pre code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: inherit;
+  }
+
+  /* Hugo wraps highlighted blocks in div.highlight */
+  .prose-content .highlight pre {
+    margin: 0;
+  }
+
+  .prose-content .highlight,
+  .prose-content div.sourceCode {
+    margin: 1rem 0 1.25rem;
+  }
+
+  .prose-content div.sourceCode pre {
+    margin: 0;
+  }
+
+  /* Keywords and control flow */
+  .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt),
+  .sourceCode :is(.kw, .cf, .dt, .im) {
+    color: var(--code-keyword);
+  }
+
+  /* Strings */
+  .chroma :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr),
+  .sourceCode :is(.st, .vs, .ss, .ch, .sc) {
+    color: var(--code-string);
+  }
+
+  /* Numbers and constants */
+  .chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo),
+  .sourceCode :is(.dv, .bn, .fl, .cn) {
+    color: var(--code-number);
+  }
+
+  /* Comments */
+  .chroma :is(.c, .c1, .ch, .cm, .cp, .cpf, .cs),
+  .sourceCode :is(.co, .do, .an, .cv, .in) {
+    color: var(--code-comment);
+    font-style: italic;
+  }
+
+  /* Function names */
+  .chroma :is(.nf, .nb, .fm),
+  .sourceCode :is(.fu, .bu) {
+    color: var(--code-function);
+    font-weight: 500;
+  }
+
+  /* Operators */
+  .chroma :is(.o, .ow),
+  .sourceCode :is(.op, .ot) {
+    color: var(--code-operator);
+  }
+
+  /* Tables: scroll sideways on narrow screens instead of breaking the layout */
+  .prose-content table {
+    display: block;
+    max-width: 100%;
+    margin: 1rem 0 1.25rem;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .prose-content :is(th, td) {
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid var(--border-soft);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose-content th {
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    border-bottom-color: var(--border);
+  }
+
+  /* Figures from Markdown and R Markdown */
+  .prose-content :is(figure, div.figure) {
+    margin: 1.25rem 0;
+  }
+
+  .prose-content :is(figcaption, p.caption) {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}

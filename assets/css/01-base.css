@@ -1,0 +1,135 @@
+/* =========================================================
+   BASE — plain HTML elements only (no classes)
+========================================================= */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Keep focused elements and #anchor targets clear of the sticky
+       header (WCAG 2.2, 2.4.11 Focus Not Obscured). The value follows
+       the header height, which grows when the header wraps. */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    color: var(--text);
+    background: linear-gradient(180deg, var(--bg), var(--bg-2));
+    font: var(--body-size)/var(--body-leading) var(--font-body);
+  }
+
+  /* Topographic texture behind every page */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('../assets/backgrounds/topo-background.png') center / cover no-repeat;
+    opacity: var(--topo-opacity);
+    mix-blend-mode: screen;
+  }
+
+  [data-theme="light"] body::before {
+    mix-blend-mode: multiply;
+    filter: contrast(0.82);
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  p,
+  li {
+    color: var(--text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: var(--heading-leading);
+    letter-spacing: var(--heading-tracking);
+  }
+
+  h1 {
+    font-size: var(--h1-size);
+  }
+
+  h2 {
+    font-size: var(--h2-size);
+  }
+
+  h3 {
+    font-size: var(--h3-size);
+  }
+
+  /* Underlines thicken on hover and focus: one more "this is clickable" cue */
+  a {
+    color: var(--link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition:
+      color var(--motion-fast) var(--motion-ease),
+      text-decoration-thickness var(--motion-fast) var(--motion-ease);
+  }
+
+  a:hover,
+  a:focus-visible {
+    text-decoration-thickness: 2px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  code {
+    padding: 0.08rem 0.28rem;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+  }
+
+  /* One visible focus ring for everything that can take keyboard focus */
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 900px) {
+    html {
+      scroll-padding-top: 7.5rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    h1 {
+      font-size: clamp(2.7rem, 13vw, 4.2rem);
+    }
+  }
+
+  /* Below 720px the header scrolls away with the page */
+  @media (max-width: 720px) {
+    html {
+      scroll-padding-top: 1rem;
+    }
+  }
+}

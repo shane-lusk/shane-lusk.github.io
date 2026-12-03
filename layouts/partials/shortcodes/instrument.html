@@ -1,0 +1,36 @@
+{{ $name := .Get "name" }}
+{{ $label := .Get "label" }}
+{{ $summary := .Get "summary" | default "" }}
+{{ $icon := .Get "icon" | default "instrument" }}
+{{ $iconFile := .Get "icon_file" | default "" }}
+{{ $link := .Get "link" | default "" }}
+{{ $linkText := .Get "link_text" | default "Open resource" }}
+<article class="instrument-item">
+  <div class="instrument-item-icon" aria-hidden="true">
+    {{ $icon := dict "ok" false }}
+    {{ with $iconFile }}{{ $icon = partial "image/resolve.html" (dict "src" . "page" $.Page "field" "instrument icon_file") }}{{ end }}
+    {{ if $icon.ok }}
+      {{ $url := $icon.url }}{{ with $icon.res }}{{ $url = .RelPermalink }}{{ end }}
+      <span class="instrument-item-icon-mask" style="--icon: url('{{ $url }}')"></span>
+    {{ else }}
+      {{ if eq $icon "particles" }}
+      <svg viewBox="0 0 64 64"><circle cx="18" cy="22" r="5"/><circle cx="34" cy="18" r="3.5"/><circle cx="47" cy="28" r="6"/><circle cx="26" cy="42" r="7"/><circle cx="46" cy="48" r="3"/></svg>
+      {{ else if eq $icon "laser" }}
+      <svg viewBox="0 0 64 64"><path d="M8 32h30"/><path d="M42 20l14 12-14 12"/><path d="M14 22l8 20"/><path d="M24 22l8 20"/></svg>
+      {{ else if eq $icon "salinity" }}
+      <svg viewBox="0 0 64 64"><path d="M32 8c8 11 14 20 14 30a14 14 0 0 1-28 0c0-10 6-19 14-30z"/><path d="M24 42c4 4 12 4 16 0"/></svg>
+      {{ else if eq $icon "isotope" }}
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="6"/><ellipse cx="32" cy="32" rx="24" ry="10"/><ellipse cx="32" cy="32" rx="24" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="24" ry="10" transform="rotate(120 32 32)"/></svg>
+      {{ else }}
+      <svg viewBox="0 0 64 64"><rect x="16" y="10" width="32" height="44" rx="4"/><path d="M22 22h20M22 32h20M22 42h12"/></svg>
+      {{ end }}
+    {{ end }}
+  </div>
+  <div class="instrument-item-copy">
+    {{ with $label }}<p class="instrument-item-label">{{ . }}</p>{{ end }}
+    {{ with $name }}<h3>{{ . }}</h3>{{ end }}
+    {{ with $summary }}<p>{{ . }}</p>{{ end }}
+    {{ with .Inner }}<div class="instrument-item-body">{{ . | markdownify }}</div>{{ end }}
+    {{ if and $link (ne $link "#") }}<a class="instrument-item-link" href="{{ $link }}" target="_blank" rel="noopener noreferrer">{{ $linkText }}</a>{{ end }}
+  </div>
+</article>

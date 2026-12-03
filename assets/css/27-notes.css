@@ -1,0 +1,122 @@
+@layer components {
+
+  /* ---------------------------------------------------------
+     Notes / Tools and generic link cards
+  --------------------------------------------------------- */
+
+  /* Space between the header and the page title on Notes and new sections */
+  .notes-hero-section {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .notes-topic-guide {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.4fr) minmax(0, 0.6fr);
+    gap: 1.5rem;
+    padding-block: 1.2rem;
+    border-block: 1px solid var(--border);
+  }
+
+  .notes-topic-guide-grid,
+  .notes-card-grid,
+  .page-card-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--card-gap);
+  }
+
+  /* Notes and section lists: one column at the reading width, like an index */
+  .notes-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: var(--measure);
+  }
+
+  .notes-topic-guide-item,
+  .notes-card,
+  .click-card {
+    display: block;
+    padding: 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .notes-card {
+    min-height: 0;
+  }
+
+  /* Topic guide: group name on its own line, description below */
+  .notes-topic-guide-item span {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .notes-topic-guide-item small {
+    display: block;
+    color: var(--muted);
+  }
+
+  .notes-type-section {
+    margin-top: 2.5rem;
+  }
+
+  .notes-type-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1.2rem 0;
+  }
+
+  /* ---------------------------------------------------------
+     Card hover rules
+     Cards that are links react to hover and keyboard focus.
+     Passive cards do not; links inside them react on their own.
+  --------------------------------------------------------- */
+
+  .home-gateway-card,
+  .notes-card,
+  .notes-topic-guide-item,
+  .click-card {
+    transition:
+      background var(--motion-fast) var(--motion-ease),
+      border-color var(--motion-fast) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease);
+  }
+
+  .home-gateway-card:hover,
+  .home-gateway-card:focus-visible,
+  .notes-card:hover,
+  .notes-card:focus-visible,
+  .notes-topic-guide-item:hover,
+  .notes-topic-guide-item:focus-visible,
+  .click-card:hover,
+  .click-card:focus-visible {
+    background: var(--card-bg-hover);
+    border-color: var(--card-border-hover);
+  }
+
+  .community-card a,
+  .instrument-item a,
+  .testimonial a,
+  .callout a {
+    transition:
+      color var(--motion-fast) var(--motion-ease),
+      text-decoration-color var(--motion-fast) var(--motion-ease),
+      text-decoration-thickness var(--motion-fast) var(--motion-ease);
+  }
+
+  .community-card a:hover,
+  .community-card a:focus-visible,
+  .instrument-item a:hover,
+  .instrument-item a:focus-visible,
+  .testimonial a:hover,
+  .testimonial a:focus-visible,
+  .callout a:hover,
+  .callout a:focus-visible {
+    color: var(--ink);
+  }
+}

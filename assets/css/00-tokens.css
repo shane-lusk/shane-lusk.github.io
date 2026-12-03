@@ -1,0 +1,164 @@
+/* =========================================================
+   Shane Lusk — site stylesheet (00-tokens.css: read this first)
+
+   How this file is organised
+   --------------------------
+   The stylesheet is split into numbered files in assets/css/. Hugo joins
+   them in file-name order into one stylesheet with a new file name each
+   time something changes, so browsers never show an outdated copy.
+
+   The files use CSS cascade layers. Layers are applied in this order,
+   and a rule in a later layer always wins over an earlier layer,
+   whatever its selector specificity:
+
+     tokens      colour, font and radius variables for both themes
+     base        plain HTML elements (body, headings, links, images)
+     components  every class-based rule, grouped by page section,
+                 followed by one Responsive section
+     utilities   small helpers that must always win (visually-hidden,
+                 reduced motion)
+
+   Files
+   -----
+     00-tokens.css       colours, fonts, page width, spacing, type sizes
+     01-base.css         plain HTML elements
+     10-…30-*.css        one file per part of the site (header, research, …)
+     90-responsive.css   all breakpoints, grouped by component
+     99-utilities.css    helpers that must always win
+
+   Rules for editing
+   -----------------
+   - Change the one rule that owns a property; do not add a second
+     "override" or "fix" block further down.
+   - Breakpoints live together in 90-responsive.css (900px, 720px,
+     520px), grouped by component.
+   - Only cards that are links or open something react to hover.
+     Passive cards (testimonials, community, instruments, callouts, the
+     CV card) stay still; links inside them react on their own.
+========================================================= */
+
+@layer tokens, base, components, utilities;
+
+
+/* =========================================================
+   TOKENS
+========================================================= */
+
+@layer tokens {
+  /* Tuning knobs shared by both themes. Change a value here and every
+     component that uses it follows. */
+  :root {
+    /* Fonts: one family. Atkinson Hyperlegible Next (weights 200-800) for
+       everything, and its Mono companion for code and technical metadata.
+       --font-ui is the same family, kept separate in case labels ever need
+       their own face. */
+    --font-display: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    --font-ui: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+
+    /* Page width and side margins */
+    --page-width: 1120px;
+    --page-gutter: 2.5rem;          /* both side margins together (1.25rem each side) */
+    --header-padding-x: clamp(1.25rem, 4vw, 2.4rem);
+
+    /* Cards and sections */
+    --card-padding: clamp(1rem, 2.5vw, 1.35rem);
+    --card-gap: 0.75rem;            /* space between stacked or gridded cards */
+    --section-space: clamp(2rem, 4vw, 3.25rem);  /* above and below Research sections */
+    --measure: 40rem;               /* reading width: paragraphs, testimonials, note lists */
+
+    /* Type */
+    --body-size: 1rem;
+    --body-leading: 1.62;
+    --heading-leading: 1.08;
+    --heading-tracking: -0.02em;   /* slight tightening; Atkinson's open letters need room */
+    --h1-size: clamp(3rem, 7vw, 5.5rem);       /* page titles: the one thing that wins */
+    --h2-size: clamp(1.75rem, 3vw, 2.5rem);    /* every section heading */
+    --h3-size: clamp(1.2rem, 1.8vw, 1.5rem);   /* every card title */
+    --label-size: 0.75rem;          /* small capitalised labels ("eyebrows") */
+    --label-tracking: 0.045em;
+
+    /* Shape */
+    --radius: 8px;                  /* the one corner for every box, button, image and tag;
+                                       the only other shape is the circle of the icon buttons */
+    --accent-bar: 3px;              /* --accent bar on quotes, callouts and the hero title box */
+
+    /* Motion. Everything that moves uses these, so they are the knobs for
+       making the site calmer or livelier. Visitors who ask their system for
+       reduced motion get none (see 99-utilities.css). */
+    --motion-fast: 150ms;           /* hover and focus feedback */
+    --motion-slow: 320ms;           /* opening and closing the project dropdowns */
+    --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);   /* quick start, gentle stop */
+    --cue-nudge: 4px;               /* how far the → / ↓ cues move on hover */
+  }
+
+  /* Dark theme colours (also the default) */
+  :root,
+  [data-theme="dark"] {
+    --bg: #0a100f;
+    --bg-2: #0e1614;
+    --surface: #161e1d;
+    --surface-2: #1c2523;
+
+    --ink: #f4f6f1;
+    --text: #dfe5df;
+    --muted: #aab7b1;
+    --link: #78a3ef;             /* anything clickable: links, buttons, focus */
+    --on-link: #0a100f;          /* text on a solid --link background */
+    --accent: #6cc4b8;           /* highlights that aren't clickable: labels, status, bars, icons */
+
+    --border: rgba(190, 204, 197, 0.28);
+    --border-soft: rgba(190, 204, 197, 0.16);
+    --card-border: rgba(190, 204, 197, 0.18);
+    --card-border-hover: rgba(120, 163, 239, 0.36);
+    --card-bg: rgba(22, 30, 29, 0.90);
+    --card-bg-hover: rgba(27, 37, 35, 0.95);
+
+    --topo-opacity: 0.026;
+
+    /* Code colours (on --surface-2; all at least 7:1) */
+    --code-keyword: #8fb4f5;
+    --code-string: #a9cf9a;
+    --code-number: #e3b27c;
+    --code-comment: #aab7b1;
+    --code-function: #f4f6f1;
+    --code-operator: #c9d3cd;
+
+    color-scheme: dark;
+  }
+
+  /* Light theme colours */
+  [data-theme="light"] {
+    --bg: #eef1f2;
+    --bg-2: #e7ebed;
+    --surface: #ffffff;
+    --surface-2: #f5f6f7;
+
+    --ink: #16201f;
+    --text: #2d3836;
+    --muted: #5f6a67;            /* at least 4.5:1 on every light background */
+    --link: #315fae;
+    --on-link: #ffffff;
+    --accent: #2c6e66;
+
+    --border: rgba(22, 32, 31, 0.22);
+    --border-soft: rgba(22, 32, 31, 0.11);
+    --card-border: rgba(22, 32, 31, 0.14);
+    --card-border-hover: rgba(49, 95, 174, 0.32);
+    --card-bg: rgba(255, 255, 255, 0.88);
+    --card-bg-hover: rgba(255, 255, 255, 0.97);
+
+    --topo-opacity: 0.038;
+
+    /* Code colours (on --surface-2; all at least 5:1) */
+    --code-keyword: #2f5aa6;
+    --code-string: #3b6b37;
+    --code-number: #8a4f10;
+    --code-comment: #5f6a67;
+    --code-function: #16201f;
+    --code-operator: #3d4947;
+
+    color-scheme: light;
+  }
+}

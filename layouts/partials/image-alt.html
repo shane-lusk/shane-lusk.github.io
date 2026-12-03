@@ -1,0 +1,16 @@
+{{- /* Returns the alt text for an image and prints a build warning when none
+       was given. An explicitly empty value (field: "") marks the image as
+       decorative on purpose and does not warn.
+
+       Usage:
+         {{ $alt := partial "image-alt.html" (dict "params" .Params "key" "hero_image_alt" "src" .Params.hero_image "page" .) }}
+*/ -}}
+{{- $alt := "" -}}
+{{- $where := "site config" -}}
+{{- with $.page }}{{ with .File }}{{ $where = .Path }}{{ end }}{{ end -}}
+{{- if isset $.params $.key -}}
+  {{- $alt = index $.params $.key | default "" -}}
+{{- else -}}
+  {{- warnf "Missing alt text: add %s for %s in %s (set it to an empty value only if the image is purely decorative)." $.key $.src $where -}}
+{{- end -}}
+{{- return $alt -}}

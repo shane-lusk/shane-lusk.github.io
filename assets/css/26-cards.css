@@ -1,0 +1,67 @@
+@layer components {
+
+  /* ---------------------------------------------------------
+     Community and course cards (shortcode: card)
+     image_mode="photo" crops to fill; image_mode="logo" contains.
+  --------------------------------------------------------- */
+
+  .community-card {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.38fr) minmax(0, 0.62fr);
+    gap: 0;
+    margin: 0 0 var(--card-gap);
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+  }
+
+  .community-card-no-image {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .community-card-image {
+    min-height: 230px;
+    margin: 0;
+    background: var(--surface-2);
+  }
+
+  .community-card-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 230px;
+    object-fit: cover;
+  }
+
+  .community-card-logo .community-card-image {
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+  }
+
+  .community-card-logo .community-card-image img {
+    width: 100%;
+    height: 100%;
+    max-height: 250px;
+    object-fit: contain;
+  }
+
+  .community-card-body {
+    align-self: center;
+    padding: 1.2rem;
+  }
+
+  .community-card-body h3 {
+    margin-bottom: 0.35rem;
+  }
+
+  .community-card-role {
+    margin: 0 0 0.65rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .community-card-description p {
+    margin: 0.35rem 0 0;
+  }
+}

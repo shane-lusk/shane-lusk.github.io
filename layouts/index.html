@@ -1,0 +1,85 @@
+{{ define "main" }}
+<main id="main-content" tabindex="-1" class="home-page-shell">
+  <section class="container hero" aria-labelledby="hero-title">
+    <div class="hero-copy-block">
+      {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h1 id="hero-title">{{ .Params.hero_title | safeHTML }}</h1>
+      {{ with .Params.hero_copy }}<p class="hero-copy">{{ . }}</p>{{ end }}
+      {{ with .Params.hero_links }}
+      <nav class="hero-actions" aria-label="Primary site pages">
+        {{ range . }}<a class="btn {{ .style | default "secondary" }}" href="{{ .url | relURL }}">{{ .label }}</a>
+        {{ end }}
+      </nav>
+      {{ end }}
+    </div>
+
+    <aside class="headshot-card" aria-label="Portrait and professional title">
+      {{ $headshot := .Params.headshot | default "headshot.jpg" }}
+      {{ $img := partial "image/resolve.html" (dict "src" $headshot "page" . "field" "headshot") }}
+      <div class="headshot-frame">
+        {{ if $img.ok }}
+        {{ partial "image/img.html" (dict "img" $img "alt" (partial "image-alt.html" (dict "params" .Params "key" "headshot_alt" "src" $headshot "page" .)) "widths" (slice 480 960) "sizes" "(max-width: 900px) 100vw, 440px" "lazy" false) }}
+        {{ end }}
+      </div>
+      <div class="headshot-caption">
+        {{ with .Params.headshot_label }}<p class="meta">{{ . }}</p>{{ end }}
+        <h2>{{ .Params.headshot_name | default site.Params.author }}</h2>
+      </div>
+    </aside>
+  </section>
+
+  <section class="home-about-section" aria-labelledby="about-title">
+    <div class="container home-about-layout">
+      <header class="home-about-heading">
+        {{ with .Params.about_kicker }}<p class="eyebrow">{{ . }}</p>{{ end }}
+        <h2 id="about-title">{{ .Params.about_title | default "About me" }}</h2>
+      </header>
+      {{- /* The About text is the Markdown body of content/_index.md */}}
+      <div class="home-about-copy">
+        {{ .Content }}
+      </div>
+    </div>
+  </section>
+
+  {{ if .Params.cards }}
+  <section class="home-gateway-section" aria-labelledby="gateway-title">
+    <div class="container">
+      <header class="section-header narrow">
+        {{ with .Params.cards_kicker }}<p class="eyebrow">{{ . }}</p>{{ end }}
+        <h2 id="gateway-title">{{ .Params.cards_title | default "Pages" }}</h2>
+        {{ with .Params.cards_intro }}<p>{{ . }}</p>{{ end }}
+      </header>
+      <div class="home-card-grid">
+        {{ range .Params.cards }}
+        <a class="home-gateway-card" href="{{ .url | relURL }}">
+          <p class="card-kicker">{{ .kicker }}</p>
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+          {{ with .tags }}
+          <div class="tag-list" aria-label="{{ $.Title }} topics">
+            {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+          </div>
+          {{ end }}
+          {{- /* "Open research", but keep abbreviations like CV as written; a card can set its own cue: */}}
+          <span class="card-link-cue">{{ .cue | default (printf "Open %s" (cond (eq .kicker (upper .kicker)) .kicker (lower .kicker))) }}</span>
+        </a>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{ with site.Params.email }}
+  {{ $email := . }}
+  <section class="home-contact-section" aria-labelledby="contact-title">
+    <div class="container home-contact-layout">
+      <div>
+        {{ with $.Params.contact_kicker }}<p class="eyebrow">{{ . }}</p>{{ end }}
+        <h2 id="contact-title">{{ $.Params.contact_title | default "Contact" }}</h2>
+      </div>
+      <p>{{ with $.Params.contact_text }}{{ . }} {{ end }}<a class="contact-email" href="mailto:{{ $email }}">{{ $email }}</a></p>
+    </div>
+  </section>
+  {{ end }}
+</main>
+{{ end }}

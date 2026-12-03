@@ -1,0 +1,14 @@
+{{- /* Photo hero + Markdown body, used by Teaching and Community (front matter: layout: hero-page).
+       $name (the file or folder name, e.g. "teaching") gives the page its CSS hook: .content-page-teaching */ -}}
+{{ define "main" }}
+{{ $name := .File.ContentBaseName }}
+<main id="main-content" tabindex="-1" class="content-page-shell content-page-{{ $name }}">
+  {{ partial "page-hero.html" (dict "page" . "id" $name "kicker" ($name | humanize)) }}
+
+  {{ with .Content }}
+  <section class="section content-body-section">
+    <div class="container prose-content md-page-content content-body-open content-body-{{ $name }}">{{ . }}</div>
+  </section>
+  {{ end }}
+</main>
+{{ end }}
